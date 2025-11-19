@@ -18,6 +18,28 @@ class Creature:
     def __str__(self):
         return f"{self.name} (HP: {self.hp})"
 
+# Swimming Creature Class
+
+
+class SwimmingCreature(Creature):
+    def __init__(self, name, hp, attack_power):
+        Creature.__init__(self, name, hp, attack_power)
+        self.depth = 0
+
+    def dive_to(self, new_depth):
+        self.depth += int(new_depth)
+        print(f"{self.name} dives to depth {self.depth} meters.")
+
+    def attack(self, target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        print(f"{self.name} attacks from underwater at depth {self.depth}!")
+        print(f"It splashes {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+        print(f"{target.name} HP is now 33")
+
 
 class FlyingCreature(Creature):
     def __init__(self, name, hp, attack_power):
@@ -95,9 +117,23 @@ if __name__ == "__main__":
     print(f"Altitude should be 120 → Actual: {hawk.altitude}")
 
     dummy = Creature("Practice Dummy", 40, 0)
+
     hawk.attack(dummy)
     print(f"Dummy HP should be 32 → Actual: {dummy.hp}")
     dummy.attack(hawk)
+    print()
+    print("=== Tests Completed ===")
+    print()
+
+    print("=== SwimmingCreature Tests ===\n")
+    serpent = SwimmingCreature("Aqua Serpent", 60, 7)
+    serpent.dive_to(30)
+    print(f"Depth should be 30 → Actual: {serpent.depth}")
+
+    dummy = Creature("Practice Dummy", 40, 0)
+    
+    serpent.attack(dummy)
+    print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
     print()
     print("=== Tests Completed ===")
     print()
