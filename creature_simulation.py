@@ -60,6 +60,29 @@ class FlyingCreature(Creature):
         print(f"{target.name} HP is now {target.hp}")
 
 
+class FireCreature(Creature):
+    def __init__(self, name, hp, attack_power):
+        Creature.__init__(self, name, hp, attack_power)
+        self.fire_level = 0
+
+    def emit_fire(self, new_fire_level):
+        self.fire_level += int(new_fire_level)
+        if self.fire_level > 100:
+            self.fire_level = 100
+        print(f"{self.name} emits the fire to level {self.fire_level}.")
+
+    def attack(self, target):
+        attack_damage = self.attack_power * self.fire_level
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        print(f"{self.name} creates a fire ball level {self.fire_level}!")
+        print(f"It burns {target.name} for {attack_damage} damage!")
+        target.hp -= attack_damage
+        print(f"{target.name} HP is now {target.hp}")
+
+
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -136,6 +159,20 @@ if __name__ == "__main__":
 
     serpent.attack(dummy)
     print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
+    print()
+    print("=== Tests Completed ===")
+    print()
+
+    # Test 9: Fire creature
+    print("=== FireCreature Tests ===\n")
+    fire_monster = FireCreature("Ignis", 40, 1)
+    fire_monster.emit_fire(100)
+    print(f"Fire level should be 100 → Actual: {fire_monster.fire_level}")
+
+    dummy = Creature("Practice Dummy", 110, 0)
+
+    fire_monster.attack(dummy)
+    print(f"Dummy HP should be 10 → Actual: {dummy.hp}")
     print()
     print("=== Tests Completed ===")
     print()
