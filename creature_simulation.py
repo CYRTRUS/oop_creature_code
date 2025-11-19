@@ -18,6 +18,8 @@ class Creature:
     def __str__(self):
         return f"{self.name} (HP: {self.hp})"
 
+# Swimming Creature Class
+
 
 class SwimmingCreature(Creature):
     def __init__(self, name, hp, attack_power):
